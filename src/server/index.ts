@@ -1,10 +1,7 @@
 import Fastify from "fastify";
 
-import { makeListLeadsController } from "../factories/makeListLeadsController";
-import { makeSignInController } from "../factories/makeSignInController";
-import { makeSignUpController } from "../factories/makeSignUpController";
-
-import { routeAdapter } from "./adapters/routeAdapter";
+import { authenticationPlugin } from "./plugins/authenticate";
+import { routesPlugin } from "./plugins/routes";
 
 const fastify = Fastify({
   logger: {
@@ -19,11 +16,9 @@ const fastify = Fastify({
   },
 });
 
-fastify.post("/sign-up", routeAdapter(makeSignUpController()));
+fastify.register(authenticationPlugin);
 
-fastify.post("/sign-in", routeAdapter(makeSignInController()));
-
-fastify.get("/leads", routeAdapter(makeListLeadsController()));
+fastify.register(routesPlugin);
 
 try {
   fastify.listen({ port: 3333, host: "0.0.0.0" }).then(() => {
