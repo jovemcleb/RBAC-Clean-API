@@ -1,7 +1,6 @@
 import { compare } from "bcryptjs";
-import { sign } from "jsonwebtoken";
-import { ENV } from "../config/env";
 import { InvalidCredentials } from "../errors/InvalidCredentials";
+import { IJwtProvider } from "../interfaces/IJwtProvider";
 import { prismaClient } from "../lib/prismaClient";
 
 interface IInput {
@@ -14,6 +13,8 @@ interface IOutput {
 }
 
 export class SigninUseCase {
+  constructor(private readonly jwtProvider: IJwtProvider) {}
+
   async execute({ email, password }: IInput): Promise<IOutput> {
     const account = await prismaClient.account.findUnique({
       where: { email },
@@ -29,9 +30,12 @@ export class SigninUseCase {
       throw new InvalidCredentials();
     }
 
-    const accessToken = sign({ sub: account.id }, ENV.jwtSecret, {
-      expiresIn: "1d",
-    });
+    const accessToken = this.jwtProvider.sign(
+      { sub: account.id },
+      {
+        expiresIn: "1d",
+      }
+    );
 
     return { accessToken };
   }
