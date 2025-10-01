@@ -6,7 +6,7 @@ import {
   FastifyRequest,
 } from "fastify";
 import fp from "fastify-plugin";
-import { ENV } from "../../app/config/env";
+import { ENV } from "../../infra/config/env";
 
 const authentication: FastifyPluginAsync = async (fastify: FastifyInstance) => {
   if (!ENV.jwtSecret) {

@@ -1,4 +1,4 @@
-import { ListLeadsUseCase } from "../app/useCases/ListLeadsUseCase";
+import { ListLeadsUseCase } from "../../app/useCases/ListLeadsUseCase";
 
 export function makeListLeadsUseCase() {
   return new ListLeadsUseCase();

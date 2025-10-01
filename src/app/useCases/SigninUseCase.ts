@@ -1,7 +1,7 @@
 import { compare } from "bcryptjs";
+import { prismaClient } from "../../infra/lib/prismaClient";
 import { InvalidCredentials } from "../errors/InvalidCredentials";
-import { IJwtProvider } from "../interfaces/IJwtProvider";
-import { prismaClient } from "../lib/prismaClient";
+import { IJwtAdapter } from "../interfaces/IJwtAdapter";
 
 interface IInput {
   email: string;
@@ -13,7 +13,7 @@ interface IOutput {
 }
 
 export class SigninUseCase {
-  constructor(private readonly jwtProvider: IJwtProvider) {}
+  constructor(private readonly jwtAdapter: IJwtAdapter) {}
 
   async execute({ email, password }: IInput): Promise<IOutput> {
     const account = await prismaClient.account.findUnique({
@@ -30,7 +30,7 @@ export class SigninUseCase {
       throw new InvalidCredentials();
     }
 
-    const accessToken = this.jwtProvider.sign(
+    const accessToken = this.jwtAdapter.sign(
       { account: { id: account.id, role: account.role } },
       {
         expiresIn: "1d",

@@ -1,6 +1,6 @@
 import { hash } from "bcryptjs";
+import { prismaClient } from "../../infra/lib/prismaClient";
 import { AccountAlreadyExists } from "../errors/AccountAlreadyExists";
-import { prismaClient } from "../lib/prismaClient";
 
 interface IInput {
   name: string;

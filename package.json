@@ -4,7 +4,7 @@
   "main": "index.js",
   "license": "MIT",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
+    "dev": "tsx watch src/main/server.ts",
     "studio": "yarn prisma studio"
   },
   "dependencies": {

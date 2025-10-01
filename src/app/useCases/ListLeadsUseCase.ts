@@ -1,4 +1,4 @@
-import { prismaClient } from "../lib/prismaClient";
+import { prismaClient } from "../../infra/lib/prismaClient";
 
 export class ListLeadsUseCase {
   async execute() {

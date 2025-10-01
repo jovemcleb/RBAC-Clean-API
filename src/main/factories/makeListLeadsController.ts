@@ -1,4 +1,4 @@
-import { ListLeadsController } from "../app/controllers/ListLeadsController";
+import { ListLeadsController } from "../../app/controllers/ListLeadsController";
 import { makeListLeadsUseCase } from "./makeListLeadsUseCase";
 
 export function makeListLeadsController() {

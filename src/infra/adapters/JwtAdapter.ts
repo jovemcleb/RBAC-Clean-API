@@ -1,11 +1,12 @@
+import { SignPayloadType } from "@fastify/jwt";
 import { FastifyInstance } from "fastify";
-import { IJwtProvider } from "../interfaces/IJwtProvider";
+import { IJwtAdapter } from "../../app/interfaces/IJwtProvider";
 
-export class JwtProvider implements IJwtProvider {
+export class JwtAdapter implements IJwtAdapter {
   constructor(private readonly fastify: FastifyInstance) {}
 
   sign(
-    payload: object | string | Buffer,
+    payload: SignPayloadType,
     options: { expiresIn?: string | number } = {}
   ): string {
     if (!this.fastify.jwt) {

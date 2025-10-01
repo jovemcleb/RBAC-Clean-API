@@ -1,10 +1,10 @@
 import { FastifyInstance } from "fastify";
 import fp from "fastify-plugin";
 
-import { makeListLeadsController } from "../../factories/makeListLeadsController";
-import { makeSignInController } from "../../factories/makeSignInController";
-import { makeSignUpController } from "../../factories/makeSignUpController";
 import { routeAdapter } from "../adapters/routeAdapter";
+import { makeListLeadsController } from "../factories/makeListLeadsController";
+import { makeSignInController } from "../factories/makeSignInController";
+import { makeSignUpController } from "../factories/makeSignUpController";
 
 export const routesPlugin = fp(
   async (fastify: FastifyInstance) => {
@@ -13,7 +13,7 @@ export const routesPlugin = fp(
 
     fastify.get(
       "/leads",
-      { preHandler: fastify.authenticate },
+      { schema: { tags: ["leads"], summary: "List all leads" }, preHandler: fastify.authenticate },
       routeAdapter(makeListLeadsController())
     );
 
