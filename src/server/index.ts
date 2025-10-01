@@ -1,6 +1,7 @@
 import Fastify from "fastify";
 
 import { authenticationPlugin } from "./plugins/authenticate";
+import { authorizationPlugin } from "./plugins/authorization";
 import { routesPlugin } from "./plugins/routes";
 
 const fastify = Fastify({
@@ -17,6 +18,7 @@ const fastify = Fastify({
 });
 
 fastify.register(authenticationPlugin);
+fastify.register(authorizationPlugin);
 
 fastify.register(routesPlugin);
 

@@ -16,9 +16,17 @@ export const routesPlugin = fp(
       { preHandler: fastify.authenticate },
       routeAdapter(makeListLeadsController())
     );
+
+    fastify.post(
+      "/leads",
+      { preHandler: [fastify.authenticate, fastify.authorize(["ADMIN"])] },
+      async (request, reply) => {
+        return reply.status(201).send({ created: true });
+      }
+    );
   },
   {
     name: "routes-plugin",
-    dependencies: ["authenticate-plugin"], // ← Garante que authenticate seja registrado primeiro
+    dependencies: ["authenticate-plugin", "authorization-plugin"],
   }
 );

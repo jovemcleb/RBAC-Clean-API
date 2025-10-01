@@ -25,7 +25,7 @@ export class SignupUseCase {
     const hashedPassword = await hash(password, this.salt);
 
     await prismaClient.account.create({
-      data: { name, email, password: hashedPassword },
+      data: { name, email, password: hashedPassword, role: "USER" },
     });
   }
 }
