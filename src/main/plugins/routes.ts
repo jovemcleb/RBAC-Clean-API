@@ -5,15 +5,26 @@ import { routeAdapter } from "../adapters/routeAdapter";
 import { makeListLeadsController } from "../factories/makeListLeadsController";
 import { makeSignInController } from "../factories/makeSignInController";
 import { makeSignUpController } from "../factories/makeSignUpController";
+import { signInSchema } from "../schemas/auth/signInSchema";
+import { signUpSchema } from "../schemas/auth/signUpSchema";
+import { leadsSchema } from "../schemas/leadsSchema";
 
 export const routesPlugin = fp(
   async (fastify: FastifyInstance) => {
-    fastify.post("/sign-up", routeAdapter(makeSignUpController()));
-    fastify.post("/sign-in", routeAdapter(makeSignInController(fastify)));
+    fastify.post(
+      "/sign-up",
+      { schema: signUpSchema },
+      routeAdapter(makeSignUpController())
+    );
+    fastify.post(
+      "/sign-in",
+      { schema: signInSchema },
+      routeAdapter(makeSignInController(fastify))
+    );
 
     fastify.get(
       "/leads",
-      { schema: { tags: ["leads"], summary: "List all leads" }, preHandler: fastify.authenticate },
+      { schema: leadsSchema, preHandler: fastify.authenticate },
       routeAdapter(makeListLeadsController())
     );
 
