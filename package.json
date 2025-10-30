@@ -5,12 +5,13 @@
   "license": "MIT",
   "scripts": {
     "dev": "tsx watch src/main/server.ts",
-    "studio": "yarn prisma studio"
+    "studio": "yarn prisma studio",
+    "migrate": "yarn prisma migrate dev"
   },
   "dependencies": {
     "@fastify/jwt": "^10.0.0",
     "@fastify/swagger": "^9.5.2",
-    "@prisma/client": "^6.16.2",
+    "@prisma/client": "^6.18.0",
     "@scalar/fastify-api-reference": "^1.36.2",
     "@types/bcryptjs": "^3.0.0",
     "bcryptjs": "^3.0.2",
@@ -23,7 +24,7 @@
   },
   "devDependencies": {
     "@types/node": "^24.5.2",
-    "prisma": "^6.16.2",
+    "prisma": "^6.18.0",
     "tsx": "^4.20.5",
     "typescript": "^5.9.2"
   }

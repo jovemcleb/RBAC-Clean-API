@@ -1,5 +1,6 @@
 import { FastifyRequest } from "fastify";
 import z from "zod";
+import { SignInBody } from "../../main/schemas/auth/signInSchema";
 import { InvalidCredentials } from "../errors/InvalidCredentials";
 import { Controller, IResponse } from "../interfaces/IController";
 import { SigninUseCase } from "../useCases/SigninUseCase";
@@ -12,9 +13,11 @@ const schema = z.object({
 export class SignInController implements Controller {
   constructor(private readonly signInUseCase: SigninUseCase) {}
 
-  async handle(request: FastifyRequest): Promise<IResponse> {
+  async handle(
+    request: FastifyRequest<{ Body: SignInBody }>
+  ): Promise<IResponse> {
     try {
-      const { email, password } = schema.parse(request.body);
+      const { email, password } = request.body;
 
       const { accessToken } = await this.signInUseCase.execute({
         email,
