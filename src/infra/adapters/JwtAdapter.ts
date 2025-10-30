@@ -1,6 +1,6 @@
 import { SignPayloadType } from "@fastify/jwt";
 import { FastifyInstance } from "fastify";
-import { IJwtAdapter } from "../../app/interfaces/IJwtProvider";
+import { IJwtAdapter } from "../../app/interfaces/IJwtAdapter";
 
 export class JwtAdapter implements IJwtAdapter {
   constructor(private readonly fastify: FastifyInstance) {}

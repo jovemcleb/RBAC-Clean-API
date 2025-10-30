@@ -13,19 +13,39 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum Role {
-  ADMIN
-  USER
-
-  @@map("role")
-}
-
 model Account {
   id       String @id @default(cuid())
   name     String
   email    String @unique
   password String
-  role     Role
+  roleId   String @map("role_id")
+
+  role Role @relation(fields: [roleId], references: [id])
 
   @@map("accounts")
+}
+
+model Role {
+  id   String @id @default(cuid())
+  name String
+
+  accounts Account[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id   String @id @default(cuid())
+  name String
+  code String @unique
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId         String @map("role_id")
+  permissionCode String @map("permission_code")
+
+  @@id([roleId, permissionCode])
+  @@map("roles_permissions")
 }
