@@ -24,13 +24,18 @@ export const routesPlugin = fp(
 
     fastify.get(
       "/leads",
-      { schema: leadsSchema, preHandler: fastify.authenticate },
+      {
+        schema: leadsSchema,
+        preHandler: [fastify.authenticate, fastify.authorize(["leads:read"])],
+      },
       routeAdapter(makeListLeadsController())
     );
 
     fastify.post(
       "/leads",
-      { preHandler: [fastify.authenticate, fastify.authorize(["ADMIN"])] },
+      {
+        preHandler: [fastify.authenticate, fastify.authorize(["leads:write"])],
+      },
       async (request, reply) => {
         return reply.status(201).send({ created: true });
       }
