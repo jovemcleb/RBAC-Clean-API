@@ -1,5 +1,4 @@
 import "@fastify/jwt";
-import { Role } from "@prisma/client";
 import "fastify";
 import { preHandlerHookHandler } from "fastify";
 
@@ -9,7 +8,7 @@ declare module "fastify" {
       request: FastifyRequest,
       reply: FastifyReply
     ) => Promise<void>;
-    authorize: (allowedRoles: Role[]) => preHandlerHookHandler;
+    authorize: (allowedRoles: string[]) => preHandlerHookHandler;
   }
 }
 
@@ -18,13 +17,13 @@ declare module "@fastify/jwt" {
     payload: {
       account: {
         id: string;
-        role: Role;
+        role: string;
       };
     };
     user: {
       account: {
         id: string;
-        role: Role;
+        role: string;
       };
       iat: number;
       exp: number;
