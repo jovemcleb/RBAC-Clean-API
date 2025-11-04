@@ -5,11 +5,6 @@ import { InvalidCredentials } from "../errors/InvalidCredentials";
 import { Controller, IResponse } from "../interfaces/IController";
 import { SigninUseCase } from "../useCases/SigninUseCase";
 
-const schema = z.object({
-  email: z.email().min(1),
-  password: z.string().min(8),
-});
-
 export class SignInController implements Controller {
   constructor(private readonly signInUseCase: SigninUseCase) {}
 
