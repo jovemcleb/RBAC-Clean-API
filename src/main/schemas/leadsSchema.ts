@@ -1,4 +1,3 @@
-import { Role } from "@prisma/client";
 import z from "zod";
 
 const leadsResponse = z.array(
@@ -6,7 +5,7 @@ const leadsResponse = z.array(
     id: z.string(),
     name: z.string(),
     email: z.string(),
-    role: z.enum(Role),
+    roleId: z.cuid(),
   })
 );
 
