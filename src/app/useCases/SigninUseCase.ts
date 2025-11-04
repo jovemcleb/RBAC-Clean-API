@@ -31,7 +31,7 @@ export class SigninUseCase {
     }
 
     const accessToken = this.jwtAdapter.sign(
-      { account: { id: account.id, role: account.role } },
+      { account: { id: account.id, role: account.roleId } },
       {
         expiresIn: "1d",
       }

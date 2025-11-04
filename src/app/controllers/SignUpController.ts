@@ -18,9 +18,9 @@ export class SignUpController implements Controller {
     request: FastifyRequest<{ Body: SignUpBody }>
   ): Promise<IResponse> {
     try {
-      const { email, name, password } = request.body;
+      const { email, name, password, roleId } = request.body;
 
-      await this.signUpUseCase.execute({ email, name, password });
+      await this.signUpUseCase.execute({ email, name, password, roleId });
 
       return {
         statusCode: 204,
