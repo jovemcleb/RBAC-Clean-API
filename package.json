@@ -5,8 +5,12 @@
   "license": "MIT",
   "scripts": {
     "dev": "tsx watch src/main/server.ts",
+    "build": "tsc",
+    "start": "node dist/main/server.js",
     "studio": "yarn prisma studio",
-    "migrate": "yarn prisma migrate dev"
+    "migrate": "yarn prisma migrate dev",
+    "check": "tsc --noEmit",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@fastify/jwt": "^10.0.0",
